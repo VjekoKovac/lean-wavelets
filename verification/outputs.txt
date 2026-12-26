@@ -1,0 +1,9 @@
+Scanned 56 project files in the proof for trust-sensitive tokens.
+Challenge imports only Mathlib and has two reference proof holes.
+Checked 23 reported dependencies, including both Comparator targets.
+No axiom outside propext, Classical.choice and Quot.sound appeared.
+Hashes of the target files, metadata, workflow inputs, and toolchain agree with the reports.
+Matched 9 supplementary axiom reports.
+Local Comparator accepted the targets. Sandbox startup failed as documented.
+All six kernel verdicts are present in the extended Comparator record.
+The export hashes agree across runs.

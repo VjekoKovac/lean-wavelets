@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Wavelets.connectivity",
+    "Wavelets.fixed_dimension_connectivity"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

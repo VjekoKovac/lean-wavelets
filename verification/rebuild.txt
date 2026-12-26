@@ -1,0 +1,15 @@
++ python3 scripts/check_rebuild.py ../rebuild
+Lean inputs and configuration: 62 files matched byte for byte
+Public Lean objects: 57 files matched byte for byte
+Private Lean objects: 57 files matched byte for byte
++ sha256sum verification/axioms.txt ../rerunaxioms.txt
+e4588e13bb053f4303735f8d5956c24122869377c47ada9bd700296c0841b78f  verification/axioms.txt
+e4588e13bb053f4303735f8d5956c24122869377c47ada9bd700296c0841b78f  ../rerunaxioms.txt
++ cmp verification/axioms.txt ../rerunaxioms.txt
++ cp Supplement.lean ../rebuild/
++ cd ../rebuild
++ lake env lean Supplement.lean
++ echo 'exit code 0'
++ cmp verification/supplement.txt ../rerunsup.txt
++ echo 'Both clean-build reports match.'
+Both clean-build reports match.

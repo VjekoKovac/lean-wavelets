@@ -1,0 +1,27 @@
+Wavelets.connectivity : IsPathConnected Wavelets.W
+'Wavelets.connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wavelets.fixed_dimension_connectivity (d : ℝ → ENNReal) (hd : (Wavelets.Wd d).Nonempty) :
+  IsPathConnected (Wavelets.Wd d)
+'Wavelets.fixed_dimension_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.mem_W_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.modulation_onb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.BasisFor.core_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.projection_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.BasisFor.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Fiber.Weights.projection_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Fiber.Weights.section_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Fiber.Field.continuous_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Realizes.finite_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.dilation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Fiber.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Splitting.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Realizes.wavelet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Fiber.Field.signal_msf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.deformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Exchange.fixed_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.Exchange.reduce_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.msf_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.msf_fixed_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelets.msf_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0

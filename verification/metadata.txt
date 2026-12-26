@@ -1,0 +1,18 @@
++ python3 scripts/check_metadata.py ../policy
+PalomarRegistry/PalomarSubmission @ e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+Python 3.12.16, PyYAML 6.0.3
+Supported Lean release v4.35.0
+Git revisions matching the manifest 9
+Mathlib toolchain check [{'revision': '56a005855ea17e0b0958f73ec801ae140b0a1679', 'toolchain': 'leanprover/lean4:v4.35.0'}]
+Comparator config {'challenge_module': 'Challenge', 'solution_module': 'Solution', 'theorem_names': ['Wavelets.connectivity', 'Wavelets.fixed_dimension_connectivity'], 'permitted_axioms': ['propext', 'Classical.choice', 'Quot.sound']}
+Challenge unshadowed, 1671 bytes, 44 lines, SHA256 5a9790c1dd6efec76b68654c2f2f4fadc388b40adc4d9722977bed953fe107f3
+Solution unshadowed, 1184 bytes, 35 lines, SHA256 db8c3626001091f64656788af956f1702998a93107949c83d6a9d38ea4ce437a
+Source headers and line limits {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 59}
+Licence file structure LICENSE
+Metadata SHA256 9f7f41333e57c66988235cd2d3898649ecf9cd305411be0f9a3dcf2bd037ce09
+Metadata fields and taxonomies accepted by load_formalization_metadata
+Declared version v0.4
+Declared licence Apache-2.0
+Formalization authors ['Marcin Bownik', 'Gustavo Adolfo Garrigós Aniorte', 'Eugenio Hernández Rodríguez', 'Vjekoslav Kovač', 'Morten Nielsen', 'Ziemowit Rzeszotnik', 'Hrvoje Šikić', 'Fernando Soria de Diego', 'Darrin Speegle']
+Source category source-based
+These checks omit licence detection, registry preparation, rendering and verification.

@@ -1,0 +1,25 @@
++ ../actionlint --version
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for linux/amd64
++ ../actionlint .github/workflows/lean.yml .github/workflows/palomar.yml
++ bash -n scripts/compare.sh
++ bash -n scripts/fetch_cache.sh
++ sha256sum .github/workflows/lean.yml .github/workflows/palomar.yml scripts/compare.sh scripts/fetch_cache.sh
+94f9870d6af7e43442c2434f234a3a72ca1498cbb17c64fccdd104987e267472  .github/workflows/lean.yml
+8eb2d32846dccfb81378890b084f293b72d52572ef7b40d5ffa25f493f088084  .github/workflows/palomar.yml
+8f8fa3ade135c8e2cdb12cfee4b03e6652bde7d293035eb7d2998be366cbd4d4  scripts/compare.sh
+eb7db64ab9f065c471a623e7696917d0bf975a8535252d99a79c70e630fa1ab0  scripts/fetch_cache.sh
++ bash scripts/fetch_cache.sh
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 1 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/1 = 100%, 2 KB/s][KDownloaded: 1 file(s) [attempted 1/1 = 100%, 2 KB/s][K
+Still decompressing downloaded files...
+Decompressed 1 file(s)
+Already decompressed 3224 file(s)
++ python3 -
+Lean build triggers {'push': '', 'pull_request': '', 'workflow_dispatch': ''}
+Palomar preflight is manual. Workflow and pipeline pins match.
+Local workflow checks passed. GitHub Actions was not run here.
+exit code 0

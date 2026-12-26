@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Wavelets Connectivity Problem"
+  description: >-
+    Let $W$ be the set of all $\psi\in L^2(\mathbb R;\mathbb C)$ for which
+    $\big(2^{j/2}\psi(2^j x-k)\big)_{j,k\in\mathbb Z}$ is an orthonormal
+    basis of $L^2(\mathbb R;\mathbb C)$, with Lebesgue measure. Then $W$ is
+    path connected in the $L^2$ norm. With the Fourier convention
+    $e^{-2\pi i x\xi}$, put
+    $d_\psi(\xi)=\sum_{j=1}^{\infty}\sum_{k\in\mathbb Z}|\widehat\psi(2^j(\xi+k))|^2$.
+    For every $d:\mathbb R\to[0,\infty]$ for which
+    $W_d=\{\psi\in W:d_\psi=d\text{ almost everywhere}\}$ is nonempty,
+    $W_d$ is also path connected in the $L^2$ norm. No uniform bound on
+    $d$ is assumed.
+  authors:
+    - "Marcin Bownik"
+    - "Gustavo Adolfo Garrigós Aniorte"
+    - "Eugenio Hernández Rodríguez"
+    - "Vjekoslav Kovač"
+    - "Morten Nielsen"
+    - "Ziemowit Rzeszotnik"
+    - "Hrvoje Šikić"
+    - "Fernando Soria de Diego"
+    - "Darrin Speegle"
+  responsible_maintainers: ["Vjekoslav Kovač"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CA", "math.FA"]
+  msc2020: ["42C40", "42C15"]
+
+sources:
+  - title: "Wavelets Connectivity Problem"
+    authors:
+      - "Marcin Bownik"
+      - "Gustavo Adolfo Garrigós Aniorte"
+      - "Eugenio Hernández Rodríguez"
+      - "Vjekoslav Kovač"
+      - "Morten Nielsen"
+      - "Ziemowit Rzeszotnik"
+      - "Hrvoje Šikić"
+      - "Fernando Soria de Diego"
+      - "Darrin Speegle"
+    type: "paper"
+    location: "Manuscript dated 26 December 2026, Theorems 1 and 2, proofs in Sections 2–5"
+    relationship: "formalizes"
+    note: >-
+      The manuscript credits ChatGPT-6 Astra with an earlier proof, describes
+      later assistance from ChatGPT-6 Astra and Claude Fable 5.1, and records
+      the authors' scrutiny and rewriting of the paper. The source digest
+      and formalization process are documented in automation/provenance.md.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/97a439ed295d98f5ea38737ce535ea895a6b6d7c"
+    relationship: "adapts"
+    note: >-
+      Parts of the translation, Fourier dilation and uniqueness arguments
+      were adapted to the pinned Mathlib version. See NOTICE.
+
+status:
+  scope: >-
+    Both introductory connectivity theorems are proved in full. All
+    prerequisites used by the proofs are supplied in Lean. The only two
+    placeholders are isolated Comparator targets in Challenge.lean.
+    The solution imports neither of them. Separate background results
+    and the optional Schwartz regularity remark are outside the targets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Wavelets.connectivity"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Wavelets.fixed_dimension_connectivity"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT-6 Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Earlier mathematical proof generated on 13 September 2026, as reported in the paper."
+    - method: "copilot"
+      models: ["OpenAI ChatGPT-6 Astra", "Anthropic Claude Fable 5.1"]
+      tool_setup: "Assistance with subsequent simplification and revision of the mathematical proof."
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0, Mathlib v4.35.0, Lean Comparator, separate AI reviews."
+      prompting_notes: >-
+        Formalize both introductory statements from the authors' revised
+        manuscript, preserve their full scope, and check proofs, fidelity
+        and clarity independently.
+  notes: >-
+    The first two entries concern the source mathematics. GPT-6 Codex
+    agents produced the Lean statements, proofs, checks and documentation.
+    The authors' review reported in the manuscript concerns the manuscript.
+
+fidelity:
+  divergences: >-
+    The formal statements retain both results, using extended nonnegative
+    sums and almost-everywhere equality. The proof identifies rank by
+    translation averaging, constructs the limiting detail by finite
+    projection updates, and proves density by approximation. The MSF
+    bridges use measurable cutoffs and concatenation in L². See blueprints/.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    AI reviewers checked the reference statements against the source and
+    cross-reviewed the proof modules and final assembly. See reviews/ for
+    responsibilities, clarity checks and limitations. No human review of
+    the Lean development or registry approval is claimed.
+
+alignment:
+  namespace: "Wavelets"
+  statements:
+    - source: "Theorem 1 (thm:connectivity)"
+      lean: "Wavelets.connectivity"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (thm:main)"
+      lean: "Wavelets.fixed_dimension_connectivity"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "The Lean, Mathlib and Tau Ceti contributors. See NOTICE for code reuse."

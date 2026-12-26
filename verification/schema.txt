@@ -1,0 +1,6 @@
++ sha256sum ../schema4-pinned.json formalization.yaml
+25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce  ../schema4-pinned.json
+9f7f41333e57c66988235cd2d3898649ecf9cd305411be0f9a3dcf2bd037ce09  formalization.yaml
++ python3 -c 'import json, yaml, jsonschema, importlib.metadata as m; print("jsonschema",m.version("jsonschema"),"PyYAML",yaml.__version__); jsonschema.validate(yaml.safe_load(open("formalization.yaml")),json.load(open("../schema4-pinned.json"))); print("PASS formalization.yaml v0.4 schema")'
+jsonschema 4.26.0 PyYAML 6.0.3
+PASS formalization.yaml v0.4 schema

@@ -1,0 +1,35 @@
+Wavelets Connectivity Problem
+
+Formalization authors
+Marcin Bownik, Gustavo Adolfo Garrigós Aniorte, Eugenio Hernández Rodríguez,
+Vjekoslav Kovač, Morten Nielsen, Ziemowit Rzeszotnik, Hrvoje Šikić,
+Fernando Soria de Diego and Darrin Speegle.
+
+This distribution includes modified work from the Tau Ceti project.
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under the Apache License, Version 2.0.
+https://github.com/TauCetiProject/TauCeti/tree/97a439ed295d98f5ea38737ce535ea895a6b6d7c
+
+Wavelets/Atoms.lean and Wavelets/Covariance.lean specialize integer
+translation, dilation and the Schwartz density argument to the complex
+L² space on the real line with the Fourier convention of the manuscript.
+The related Tau Ceti files are
+  TauCeti/MeasureTheory/Function/Lp/Translation.lean
+  TauCeti/MeasureTheory/Function/Lp/Dilation.lean
+  TauCeti/Analysis/Wavelet/Multiresolution.lean
+  TauCeti/Analysis/Fourier/LpSpace.lean
+
+Wavelets/Duality.lean adapts the continuous-test and Fourier uniqueness
+arguments to a unit period with an explicit integral functional. The
+corresponding files are
+  TauCeti/Analysis/Fourier/Uniqueness.lean
+  TauCeti/MeasureTheory/Function/AEEqOfIntegral/Continuous.lean
+
+The workflow and verification scripts adapt those in lean-commutators
+by Vjekoslav Kovač, distributed under Apache-2.0.
+https://github.com/VjekoKovac/lean-commutators/tree/72e81e028ee767f48bbe5bdb92a28232184f5b18
+Changes include the import selection, theorem audit, Palomar pipeline
+revision, workflow identifier and supplementary checks.
+
+See LICENSE for the Apache License, Version 2.0. The mathematical
+manuscript is not distributed as part of this source tree.
