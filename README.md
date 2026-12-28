@@ -6,7 +6,7 @@ A Lean 4 formalization of both introductory theorems of *Wavelets Connectivity P
 
 **Paper and formalization authors**
 
-Marcin Bownik, Gustavo Adolfo Garrigós Aniorte, Eugenio Hernández Rodríguez, Vjekoslav Kovač, Morten Nielsen, Ziemowit Rzeszotnik, Hrvoje Šikić, Fernando Soria de Diego, and Darrin Speegle.
+Marcin Bownik, Gustavo Adolfo Garrigós Aniorte, Eugenio Hernández Rodríguez, Vjekoslav Kovač, Morten Nielsen, Ziemowit Rzeszotnik, Hrvoje Šikić, Fernando Soria de Diego and Darrin Speegle.
 
 [Reference statements](Challenge.lean) · [Proofs](Solution.lean) · [Mathematical guide](blueprints/proof.md) · [Verification](verification/README.md) · [Metadata](formalization.yaml)
 
@@ -23,7 +23,7 @@ is an orthonormal basis of $H$. Use the Plancherel transform with kernel $e^{-2\
 $$
 d_\psi(\xi) = \sum_{j=1}^\infty\sum_{k\in\mathbb Z}
 \left|\widehat\psi\big(2^j(\xi+k)\big)\right|^2,\qquad
-W_d= \{ \psi\in W : d_\psi=d\text{ almost everywhere} \}.
+W_d= \big\{ \psi\in W : d_\psi=d\text{ almost everywhere} \big\}.
 $$
 
 1. **Theorem 1** — $W$ is path connected in the $L^2$ norm.
