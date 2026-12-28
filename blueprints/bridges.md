@@ -282,35 +282,35 @@ Since an unswitched $x$ lies outside $D$, some positive $n$ has $J_n(x)\ge0$. At
 
 [ReductionOrbit.lean](../Wavelets/ReductionOrbit.lean) works in the namespace `Wavelets.Exchange.Reduction.Motion`. It only needs a measurable injective $T$, a measurable integer exponent $j$, and $T(x)=2^{j(x)}x+q$ with some rational $q$ at each $x$. Integer one-step shifts from the construction satisfy this condition. Rational intercepts remain a countable family under iteration. `iter_affine` gives $T^n(x)=2^{J_n(x)}x+q$ on measurable pieces indexed by the exponent and intercept.
 
-Lines 1151–1156 cite Ionascu, Larson and Pearcy (1998) for earlier use of measurable selections in paths of wavelet sets. The first positive return map $R$ to $D$, where defined, is injective by first return and injectivity of $T$. Every return has slope at most $1/2$, since the cumulative exponent is a strictly negative integer. In the paper the image of the $m$th return has measure at most $2^{-m}|D|$ and includes all points with at least $m$ earlier visits. Thus a.e. point has finitely many earlier visits. The first visits form $W=D\setminus\operatorname{ran}R$. The exceptional orbits remain null because both directions are piecewise nonsingular affine maps.
+Lines 1151–1156 cite Ionascu, Larson and Pearcy (1998) for earlier use of measurable selections in paths of wavelet sets. The first positive return map $R$ to $D$, where defined, is injective by first return and injectivity of $T$. Every return has slope at most $1/2$, since the cumulative exponent is a strictly negative integer. In the paper the image of the $m$th return has measure at most $2^{-m}|D|$ and includes all points with at least $m$ earlier visits. Thus a.e. point has finitely many earlier visits. The first visits form $W=D\setminus {ran}R$. The exceptional orbits remain null because both directions are piecewise nonsingular affine maps.
 
 Lean expresses the first-visit set and orbit saturation as follows.
 
 $$
 W=D\setminus\bigcup_{n\ge1}T^n(D),\qquad
-\operatorname{sat}(A)=\{x:\exists i,j\in\mathbb N,\ \exists w\in A,\ T^j w=T^i x\}.
+ {sat}(A)=\{x:\exists i,j\in\mathbb N,\ \exists w\in A,\ T^j w=T^i x\}.
 $$
 
-Using two nonnegative iterates makes no explicit inverse necessary. `measurable_W` and `measurable_sat` use countable unions, measurable preimages and injective measurable images. `invariant` proves $Tx\in\operatorname{sat}(A)$ exactly when $x\in\operatorname{sat}(A)$. `unique_visit` and `common_visit` show there is at most one $w\in W$ in a selected orbit.
+Using two nonnegative iterates makes no explicit inverse necessary. `measurable_W` and `measurable_sat` use countable unions, measurable preimages and injective measurable images. `invariant` proves $Tx\in {sat}(A)$ exactly when $x\in {sat}(A)$. `unique_visit` and `common_visit` show there is at most one $w\in W$ in a selected orbit.
 
-The formal proof applies contraction directly to the exceptional part. Set $Z=D\setminus\operatorname{sat}(W)$, called `bad`. Every point of $Z$ has an earlier visit in $D$, necessarily in $Z$ by invariance. Choosing the nearest earlier visit shows
+The formal proof applies contraction directly to the exceptional part. Set $Z=D\setminus {sat}(W)$, called `bad`. Every point of $Z$ has an earlier visit in $D$, necessarily in $Z$ by invariance. Choosing the nearest earlier visit shows
 
 $$
 Z\subseteq\bigcup_{n\ge0}T^{n+1}(P_n),
 $$
 
-where $P_n\subseteq Z$ consists of points whose first positive return to $Z$ occurs at time $n+1$. The $P_n$ are measurable and disjoint. Splitting each into its affine pieces gives $|T^{n+1}(P_n)|\le |P_n|/2$. Consequently $|Z|\le |Z|/2$, and $|Z|\le |D|\le |E|=1$ forces $|Z|=0$. These steps are `has_previous`, `bad_cover`, `piece_disjoint`, `cell_bound`, `piece_bound` and `null_bad`. Thus switching $\operatorname{sat}(W)$ suffices. The construction `good` applied to the complement of $Z$ also excludes all relevant dyadic pullbacks of the exceptional set.
+where $P_n\subseteq Z$ consists of points whose first positive return to $Z$ occurs at time $n+1$. The $P_n$ are measurable and disjoint. Splitting each into its affine pieces gives $|T^{n+1}(P_n)|\le |P_n|/2$. Consequently $|Z|\le |Z|/2$, and $|Z|\le |D|\le |E|=1$ forces $|Z|=0$. These steps are `has_previous`, `bad_cover`, `piece_disjoint`, `cell_bound`, `piece_bound` and `null_bad`. Thus switching $ {sat}(W)$ suffices. The construction `good` applied to the complement of $Z$ also excludes all relevant dyadic pullbacks of the exceptional set.
 
 ### Continuity of the switch
 
 In lines 1158–1159 the paper saturates $W\cap(-\infty,s]$ for $s\in\mathbb R$, starting with the empty set at $-\infty$ and finishing with the whole chosen saturation at $+\infty$. Lean uses the same $h$ as for the fixed-dimension paths. Define for $t\in I$
 
 $$
-U_t=\operatorname{sat}(\{w\in W:h(w)\le t\}),\qquad
+U_t= {sat}(\{w\in W:h(w)\le t\}),\qquad
 G_t=(E\setminus U_t)\cup a(U_t).
 $$
 
-Then $U_0=\varnothing$, $U_1=\operatorname{sat}(W)$, $G_0=E$, and $G=G_1$. `Motion.U_invariant` and `Data.G_isWaveletSet` show every $G_t$ is a wavelet set. By `crossing` each selected orbit has a single switch time. At each fixed $t$ at most one $w$ has $h(w)=t$. Its saturation and the image of the saturation under $a$ are countable. Away from this null set membership in $G_s$ is eventually constant as $s\to t$. At the endpoints all thresholds are strictly interior. `ae_sat_image` and `Data.G_continuous` use dominated convergence inside $E\cup F$, whose measure is at most two.
+Then $U_0=\varnothing$, $U_1= {sat}(W)$, $G_0=E$, and $G=G_1$. `Motion.U_invariant` and `Data.G_isWaveletSet` show every $G_t$ is a wavelet set. By `crossing` each selected orbit has a single switch time. At each fixed $t$ at most one $w$ has $h(w)=t$. Its saturation and the image of the saturation under $a$ are countable. Away from this null set membership in $G_s$ is eventually constant as $s\to t$. At the endpoints all thresholds are strictly interior. `ae_sat_image` and `Data.G_continuous` use dominated convergence inside $E\cup F$, whose measure is at most two.
 
 ### The return argument in Lean
 
@@ -338,11 +338,11 @@ Both measurable sides have integral one on $[0,1)$. Mathlib's `ae_eq_of_ae_le_of
 
 Lines 980–995 and 1008 refer to the same phase construction. Let $p:I\to\mathcal P(\mathbb R)$ have measurable unit-measure values and be continuous in symmetric difference. Let $f,g\in H$ satisfy $|f|=\mathbf 1_{p(0)}$ and $|g|=\mathbf 1_{p(1)}$ a.e. These suffice for `phase_lift_estimate` in [Phase.lean](../Wavelets/Phase.lean), even without the tilings.
 
-For wavelet sets the paper extends each phase measurably and periodically by the unique translation representative of its class. The formal proof allows any measurable unit extensions, since the one-scale theorem removes a general phase on a tile. It uses $u(z)=\exp(i\operatorname{Arg} z)$ for $z\in\mathbb C$, giving $u(0)=1$ and $u(z)=z$ when $|z|=1$. At each frequency $\eta\in\mathbb R$ put
+For wavelet sets the paper extends each phase measurably and periodically by the unique translation representative of its class. The formal proof allows any measurable unit extensions, since the one-scale theorem removes a general phase on a tile. It uses $u(z)=\exp(i {Arg} z)$ for $z\in\mathbb C$, giving $u(0)=1$ and $u(z)=z$ when $|z|=1$. At each frequency $\eta\in\mathbb R$ put
 
 $$
 \omega_0=u(f(\eta)),\qquad \omega_1=u(g(\eta)),\qquad
-\beta=\operatorname{Arg}(\omega_1/\omega_0),\qquad |\beta|\le\pi.
+\beta= {Arg}(\omega_1/\omega_0),\qquad |\beta|\le\pi.
 $$
 
 Division by a unit is multiplication by its conjugate. For $t\in I$ the frequency-side path is represented by
