@@ -21,7 +21,7 @@ $$
 is an orthonormal basis of $H$. Use the Plancherel transform with kernel $e^{-2\pi i x\xi}$. Define
 
 $$
-d_\psi(\xi)=\sum_{j=1}^\infty\sum_{k\in\mathbb Z}
+d_\psi(\xi) = \sum_{j=1}^\infty\sum_{k\in\mathbb Z}
 \left|\widehat\psi\big(2^j(\xi+k)\big)\right|^2,\qquad
 W_d= \{ \psi\in W : d_\psi=d\text{ almost everywhere} \}.
 $$
@@ -51,39 +51,13 @@ The guide records assumptions, constants, exceptional sets, and how the proofs d
 
 ## Build and verification
 
-Use Lean **4.35.0** and the checked-in Lake manifest. The ordinary build and reports need Lean, Git, Bash and Python 3. The final comparison needs a Linux host with working Bubblewrap.
-
-```bash
-bash scripts/fetch_cache.sh
-lake build
-lake env lean Axioms.lean > current-axioms.txt
-python3 scripts/audit.py current-axioms.txt
-lake env lean Supplement.lean
-bash scripts/compare.sh
-```
+Use Lean **4.35.0** and the checked-in Lake manifest. 
 
 [Challenge.lean](Challenge.lean) imports only Mathlib. Its two deliberate reference proof holes explain both build warnings. [Solution.lean](Solution.lean) imports [Wavelets.lean](Wavelets.lean), whose proof graph is separate from the reference. The [axiom reports](verification/axioms.txt) for both targets contain exactly `propext`, `Classical.choice` and `Quot.sound`. [Comparator](comparator.json) checks both statements and allows only those three axioms.
 
 The [local verification record](verification/README.md) includes the clean build, actual outputs, export hashes, metadata checks and the failure to launch a nested Bubblewrap sandbox on the development host. Local Comparator accepted the proofs with process isolation disabled. The GitHub workflow keeps the sandbox enabled.
 
-## GitHub and Palomar
-
-The [Lean build workflow](.github/workflows/lean.yml) runs on every push, on pull requests and on manual dispatch. The first push of the commit containing this workflow triggers the build when Actions is enabled. Its artifact includes the checked commit, version information and logs.
-
-The [Palomar mechanical preflight](.github/workflows/palomar.yml) is a separate manual action for a public repository. Select the applicable authorization relationship when running it. This advisory check does not submit the project.
-
-For [Palomar](https://palomar-registry.org/) use the exact 40-character revision reported by `git rev-parse HEAD` and the following settings.
-
-| Field | Value |
-|---|---|
-| Repository | `VjekoKovac/lean-wavelets` |
-| Project path | repository root |
-| Comparator configuration | `comparator.json` |
-| Metadata | `formalization.yaml` |
-| Challenge and solution modules | `Challenge` and `Solution` |
-| Results, in order | `Wavelets.connectivity` and `Wavelets.fixed_dimension_connectivity` |
-
-The [automation record](automation/provenance.md) distinguishes the mathematical source from the Lean work and links the independent AI reviews. The local verification makes no claim of human review or registry acceptance.
+The [automation record](automation/provenance.md) distinguishes the mathematical source from the Lean work and links the independent AI reviews.
 
 ## License and attribution
 
