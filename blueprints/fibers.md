@@ -45,7 +45,7 @@ The second term is zero for a zero residual. The projector onto the line of a no
 
 $$
 (A_t x)_k=a_k^t x_k,\quad J_t=A_tJ\quad (0\le t<\infty),
-\qquad J_\infty=\operatorname{span}\{e_{\sigma(p)}:p\in M(J)\}.
+\qquad J_\infty= {span}\{e_{\sigma(p)}:p\in M(J)\}.
 $$
 
 At every finite time $A_t$ is an injective contraction, $A_0=I$, and $A_t x$ varies continuously in norm for fixed $x$. To understand the image of the subspace even when some columns tend to zero, use the rescaled columns
@@ -95,7 +95,7 @@ a_{\sigma(p)}^{-t}r_t\longrightarrow (c')^{-1}e_{\sigma(p)},\qquad
 u_t\longrightarrow \frac{(c')^{-1}}{|(c')^{-1}|}e_{\sigma(p)}.
 $$
 
-The rescaling is positive. Consequently `Weights.section_limit` determines the phase of the actual vector. The paper illustrates this with $A_t=\operatorname{diag}(2^{-t},4^{-t})$, $J=\mathbb C(1,1)$, $u=(1,-1)/\sqrt2$. For $b=2^{-t}$ the result is $u_t=(b,-1)/\sqrt{1+b^2}$ with limit $-e_2$ in its indexing. The example and figure are illustrative and have no separate Lean declaration.
+The rescaling is positive. Consequently `Weights.section_limit` determines the phase of the actual vector. The paper illustrates this with $A_t= {diag}(2^{-t},4^{-t})$, $J=\mathbb C(1,1)$, $u=(1,-1)/\sqrt2$. For $b=2^{-t}$ the result is $u_t=(b,-1)/\sqrt{1+b^2}$ with limit $-e_2$ in its indexing. The example and figure are illustrative and have no separate Lean declaration.
 
 ## Section 4 on the family of fibers
 
