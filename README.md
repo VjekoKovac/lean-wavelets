@@ -23,7 +23,7 @@ is an orthonormal basis of $H$. Use the Plancherel transform with kernel $e^{-2\
 $$
 d_\psi(\xi) = \sum_{j=1}^\infty\sum_{k\in\mathbb Z}
 \left|\widehat\psi\big(2^j(\xi+k)\big)\right|^2,\qquad
-W_d= \big\{ \psi\in W : d_\psi=d\text{ almost everywhere} \big\}.
+W_d= \{\psi\in W : d_\psi=d\text{ almost everywhere}\}.
 $$
 
 1. **Theorem 1** — $W$ is path connected in the $L^2$ norm.
